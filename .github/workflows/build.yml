@@ -38,8 +38,14 @@ jobs:
       ##  Build prepare
       ## ----------------------------------------------------------
       - name: Get latest tailscale version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          LATEST_TAILSCALE_VERSION=$(curl -s https://api.github.com/repos/tailscale/tailscale/releases/latest | jq -r '.tag_name')
+          LATEST_TAILSCALE_VERSION=$(gh api repos/tailscale/tailscale/releases/latest --jq '.tag_name')
+          if [[ ! "$LATEST_TAILSCALE_VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Failed to get latest tailscale version, got: '$LATEST_TAILSCALE_VERSION'"
+            exit 1
+          fi
           echo LATEST_TAILSCALE_VERSION=$LATEST_TAILSCALE_VERSION >> $GITHUB_ENV
           echo "Latest tailscale version: $LATEST_TAILSCALE_VERSION"
 
