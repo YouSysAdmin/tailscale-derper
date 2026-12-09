@@ -46,7 +46,6 @@ exec /derper/derper \
     --tcp-keepalive-time="$DERP_TCP_KEEPALIVE_TIME" \
     --tcp-user-timeout="$DERP_TCP_USER_TIMEOUT" \
     --tcp-write-timeout="$DERP_TCP_WRITE_TIMEOUT" \
-    --unpublished-bootstrap-dns-names="$DERP_UNPUBLISHED_BOOTSTRAP_DNS_NAMES" \
     --verify-client-url-fail-open="$DERP_VERIFY_CLIENT_URL_FAIL_OPEN" \
     --verify-client-url="$DERP_VERIFY_CLIENT_URL" \
     --verify-clients="$DERP_VERIFY_CLIENTS"
