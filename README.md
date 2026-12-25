@@ -34,7 +34,7 @@ If you run DERP on a host with installed `tailscaled` you can use the client ver
 docker run -p 80:80 -p 443:443 -p 3478:3478/udp \
        -e DERP_HOSTNAME=derper.example.com \
        -e DERP_VERIFY_CLIENTS=true \
-       -v /var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock
+       -v /var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock \
        ghcr.io/yousysadmin/tailscale-derper:latest
 ```
 
@@ -45,8 +45,8 @@ You can use the `DERP_SOCKET` environment variable to change the default socket 
 docker run -p 80:80 -p 443:443 -p 3478:3478/udp \
        -e DERP_HOSTNAME=derper.example.com \
        -e DERP_VERIFY_CLIENTS=true \
-       -e DERP_SOCKET=/tmp/tailscaled.sock
-       -v /tmp/tailscaled.sock:/var/run/tailscale/tailscaled.sock
+       -e DERP_SOCKET=/tmp/tailscaled.sock \
+       -v /var/run/tailscale/tailscaled.sock:/tmp/tailscaled.sock \
        ghcr.io/yousysadmin/tailscale-derper:latest
 ```
 
