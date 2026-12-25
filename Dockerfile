@@ -44,7 +44,7 @@ ENV DERP_VERIFY_CLIENTS=false
 ENV DERP_VERIFY_CLIENT_URL=""
 ENV DERP_VERIFY_CLIENT_URL_FAIL_OPEN=true
 
-RUN mkdir /derper/{certs,cache,keys}
+RUN mkdir -p /derper/certs /derper/cache /derper/keys
 
 COPY --from=build /go/bin/derper .
 COPY ./entrypoint.sh /
