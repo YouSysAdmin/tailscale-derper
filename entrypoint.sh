@@ -44,6 +44,7 @@ exec /derper/derper \
     --stun-port="$DERP_STUN_PORT" \
     --stun="$DERP_STUN_ENABLE" \
     --tcp-keepalive-time="$DERP_TCP_KEEPALIVE_TIME" \
+    --tcp-save-syn="$DERP_TCP_SAVE_SYN" \
     --tcp-user-timeout="$DERP_TCP_USER_TIMEOUT" \
     --tcp-write-timeout="$DERP_TCP_WRITE_TIMEOUT" \
     --verify-client-url-fail-open="$DERP_VERIFY_CLIENT_URL_FAIL_OPEN" \
